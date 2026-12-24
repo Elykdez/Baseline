@@ -40,6 +40,7 @@ conventions when they are established.
 | `Assets/Editor/Demo` | Removable demo tests, compiled only in the editor. |
 | `Assets/AddressableAssetsData` | Addressables settings, groups, schemas and builders. |
 | `Assets/StreamingAssets` | Files shipped as raw data unless a build filter excludes them; runtime config is specially excluded. |
+| `Art` | Import masters and source projects, outside `Assets` so Unity does not import them. `Art/HypocycloidLogo` is the studio logo film: the finished files, the flat marks, the [design](../Art/HypocycloidLogo/Design/Design.md) and the [Blender project and scripts](../Art/HypocycloidLogo/README.md) that make them. |
 
 Core contains reusable assets, including the robot guide and retained `relay_ambient.wav` music.
 The two demo help manuals under `Assets/StreamingAssets/Desc` are explicit raw-file exceptions.

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypocycloid Studio logo film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07053a;--deep:#030220;--ink:#eef2ff;--soft:#b3b9ea;--cyan:#4bebf2;--blue:#4a8dff;--violet:#a06bff;--line:#2a2680}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,h2{font-weight:500;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(24px,3vw,34px)}
+h2{font-size:clamp(30px,4.4vw,48px)}
+p{max-width:62ch;text-wrap:pretty}
+.soft{color:var(--soft)}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+button{font:500 17px/1 Jost,"Century Gothic",sans-serif;color:var(--ink);background:none;border:1.5px solid var(--blue);border-radius:99px;min-height:46px;padding:0 22px;cursor:pointer}
+button:hover{background:#1a1580}
+button.main{background:var(--cyan);border-color:var(--cyan);color:#07053a}
+button.main:hover{background:#9af6fa}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.film{background:var(--deep)}
+video{display:block;width:100%;max-height:86vh;aspect-ratio:16/9;object-fit:contain;background:#020116;cursor:pointer}
+.screen{position:relative}.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .6s}.screen.done img{opacity:1}
+.bar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding-block:20px 24px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end}
+.stage{position:relative;margin-top:clamp(24px,3vw,40px)}
+canvas{display:block;width:100%;height:clamp(420px,58vw,680px);touch-action:pan-y;cursor:grab;background:radial-gradient(closest-side at 50% 46%,#1a1590 0,#0e0a62 45%,#07053a 98%)}
+canvas:active{cursor:grabbing}
+.turn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding-block:18px 0}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--violet),var(--blue),var(--cyan));border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--violet),var(--blue),var(--cyan));border-radius:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:var(--ink);border:0}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:0}
+.code{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3vw,40px)}
+.code button{flex:1 0 84px;border:0;border-radius:6px;background:#0f0b5c;min-height:128px;padding:14px 10px 12px;display:grid;gap:10px;align-content:space-between;justify-items:center}
+.code button:hover,.code button.on{background:#221c9c}
+.code b{font:500 34px/1 Jost,sans-serif}
+.code i{display:flex;gap:5px;font-style:normal;align-items:end}
+.code u{text-decoration:none;display:grid;gap:3px;justify-items:center;font:500 13px/1 Jost,sans-serif}
+.code s{display:block;width:7px;height:17px;border-radius:3px}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px}
+.key span{display:flex;gap:9px;align-items:center}
+.key s{width:22px;height:7px;border-radius:4px}
+.lens{background:var(--deep)}
+.lens .two{align-items:stretch}
+.lens img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}
+.lens .in{max-width:none;padding:0}
+.lens .txt{padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(40px,5vw,72px) 0;display:grid;gap:18px;align-content:center}
+.flat{display:grid;grid-template-columns:1fr 1fr}
+.flat div{padding:clamp(28px,5vw,72px) max(4vw,16px);display:grid;gap:clamp(24px,4vw,48px);justify-items:center}
+.flat .w{background:#fff}
+.flat img.l{width:min(100%,440px);height:auto}
+.sz{display:flex;gap:22px;align-items:center;justify-content:center}
+.sz img{height:auto}
+.end{padding-block:0 clamp(48px,6vw,80px)}
+@media(max-width:760px){.two,.flat{grid-template-columns:minmax(0,1fr)}.lens .txt{padding-left:max(5vw,16px)}.code button{flex-basis:72px}.turn{grid-template-columns:1fr auto;gap:0 12px}.turn input{grid-column:1/-1;grid-row:2}.turn :last-child{text-align:right}}
+</style>
+</head>
+<body>
+<section class="film">
+  <div class="screen" id="screen"><video id="film" src="../../HypocycloidStudio_Intro.mp4" poster="poster.jpg" muted playsinline preload="auto" aria-label="The logo film. Among soft living cells, one golden thread parts into a glowing double helix. The camera draws back, swings round to look along it, and it folds flat into a five-pointed star above the name Hypocycloid Studio."></video><img src="poster.jpg" alt=""></div>
+  <div class="in bar">
+    <h1>Hypocycloid Studio logo film</h1>
+    <div class="row"><button class="main" id="sound">Play with sound</button><button id="full">Full screen</button></div>
+  </div>
+</section>
+
+<section class="band" style="padding-bottom:clamp(28px,4vw,56px)">
+  <div class="in two">
+    <h2>One thread, two chains, one star</h2>
+    <p>It begins as a single thread: two chains wound together. A light runs along it and the chains part, with a pair alight between them. A wheel two fifths the size of its ring, rolling round the inside as it moves forward, gives them their figure. From the side it is DNA. Down its axis it is the studio's mark.</p>
+  </div>
+  <div class="stage">
+    <canvas id="cv" role="img" aria-label="The strand, live. Drag sideways, or use the slider below, to part the thread and then walk round to its axis."></canvas>
+    <div class="in turn"><span>Thread</span><input id="walk" type="range" min="0" max="100" value="32" step="0.1" aria-label="From one thread, through the double helix, to the star"><span>Star</span></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:clamp(20px,3vw,40px)">
+  <div class="in">
+    <div class="two">
+      <h2>The strand spells the name</h2>
+      <p>Every letter is four base pairs, two bits each, read from the far end. The 72 pairs of HYPOCYCLOID STUDIO and one white key make 73. As each one lights it sounds its own letter: A, C and G are notes already, and T is ti, the B. Press a letter to hear it.</p>
+    </div>
+    <div class="code" id="code"></div>
+    <div class="key soft" id="key"></div>
+  </div>
+</section>
+
+<section class="lens">
+  <div class="in two">
+    <img src="life.jpg" width="1600" height="900" alt="A frame from the start of the film: two golden chains wound into one thread, with soft living cells behind it, one of them dividing.">
+    <div class="txt">
+      <h2>Warm, then exact</h2>
+      <p>The film opens in dim water, among cells, with nothing quite in focus. What is alive is warm. Where the chains have parted the light is cold, and by the time the camera looks down the axis everything is sharp.</p>
+      <p>From there the strand runs on to infinity, star inside star. The camera backs away to infinity too, perspective drains out, and all of it folds flat into the mark, while thirty-four tubes hung at different depths fall into line as the name.</p>
+    </div>
+  </div>
+</section>
+
+<section class="flat" aria-label="Flat logos">
+  <div><img class="l" src="../../Flat/lockup-dark.svg" alt="Flat logo for dark grounds"><span class="sz"><img src="../../Flat/mark-dark.svg" width="96" alt="Mark at 96 pixels"><img src="../../Flat/mark-small-dark.svg" width="48" alt="Small mark at 48 pixels"><img src="../../Flat/mark-small-dark.svg" width="32" alt="Small mark at 32 pixels"><img src="../../Flat/mark-small-dark.svg" width="20" alt="Small mark at 20 pixels"></span></div>
+  <div class="w"><img class="l" src="../../Flat/lockup-light.svg" alt="Flat logo for light grounds"><span class="sz"><img src="../../Flat/mark-light.svg" width="96" alt="Mark at 96 pixels"><img src="../../Flat/mark-small-light.svg" width="48" alt="Small mark at 48 pixels"><img src="../../Flat/mark-small-light.svg" width="32" alt="Small mark at 32 pixels"><img src="../../Flat/mark-small-light.svg" width="20" alt="Small mark at 20 pixels"></span></div>
+</section>
+
+<script src="strand.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* the film */
+const film = $('film'), snd = $('sound'), end = on => $('screen').classList.toggle('done', on);
+if (!still) film.play().catch(() => {});
+snd.onclick = () => { film.muted = false; film.currentTime = 0; film.play().catch(() => { film.muted = true; film.play().catch(() => {}); }); };
+film.onplay = () => end(false);
+film.onclick = () => { film.paused ? film.play().catch(() => {}) : film.pause(); };
+/* it ends on black for the game; here the finished name comes back up */
+film.onended = () => { end(true); snd.textContent = 'Play again with sound'; };
+$('full').onclick = () => { const f = film.requestFullscreen || film.webkitEnterFullscreen; try { const p = f && f.call(film); p && p.catch && p.catch(() => {}); } catch (e) {} };
+
+/* the name, as base pairs and as notes */
+const HUE = {C: '#27d3f5', G: '#3c78ff', A: '#9a5bff', T: '#d3daff', '*': '#ffffff'}, HZ = {A: 440, C: 523.25, G: 783.99, T: 493.88};
+const bases = Strand.code();
+$('code').innerHTML = [...Strand.NAME].map((c, i) => {
+  const four = bases.slice(i * 4, i * 4 + 4);
+  return `<button data-i="${i}" aria-label="${c === ' ' ? 'Space' : c}: ${four.join(' ')}"><b>${c === ' ' ? '&middot;' : c}</b><i>${four.map(b => `<u><s style="background:${HUE[b]}"></s><s style="background:${HUE[Strand.PAIR[b]]}"></s>${b}</u>`).join('')}</i></button>`;
+}).join('');
+$('key').innerHTML = [['A', 'T'], ['C', 'G']].map(([a, b]) => `<span><s style="background:${HUE[a]}"></s><s style="background:${HUE[b]}"></s>${a} always pairs with ${b}</span>`).join('');
+let ac;
+const strike = (hz, at) => { for (const [r, g, d] of [[1, .22, 1.3], [2, .05, .8], [2.756, .06, .35], [5.404, .03, .16]]) {
+  const o = ac.createOscillator(), a = ac.createGain(); o.frequency.value = hz * r; a.gain.setValueAtTime(0, at); a.gain.linearRampToValueAtTime(g, at + .003); a.gain.exponentialRampToValueAtTime(.0001, at + d);
+  o.connect(a).connect(ac.destination); o.start(at); o.stop(at + d + .05); } };
+$('code').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (x) { return; }
+  const i = +b.dataset.i; bases.slice(i * 4, i * 4 + 4).forEach((n, k) => strike(HZ[n], ac.currentTime + .03 + k * .17));
+  b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 800); view.light(i); };
+
+/* the strand, in your hands */
+const walk = $('walk'), view = Strand.view($('cv'), {still, onWalk: v => { walk.value = v * 100; }});
+walk.oninput = () => view.walk(walk.value / 100);
+}
+</script>
+</body>
+</html>

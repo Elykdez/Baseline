@@ -1,0 +1,31 @@
+/* The film's lens. It is set by what it frames at the target plane and by 1/distance, so the camera can back
+ * away to infinity (InvDistance = 0) while the picture holds still: a dolly zoom that ends with no perspective. */
+shader hypocycloid_lens(float HalfHeight = 1.0,
+                        float Aspect = 1.7777778,
+                        float InvDistance = 0.1,
+                        float FocusOffset = 0.0,
+                        float Iris = 0.0,
+                        float ShiftX = 0.0,
+                        float ShiftY = 0.0,
+                        float Start = 40.0,
+                        output point position = 0.0,
+                        output vector direction = 0.0,
+                        output color throughput = 1.0)
+{
+  point r = camera_shader_raster_position();
+  float qx = (r[0] * 2.0 - 1.0) * HalfHeight * Aspect + ShiftX;
+  float qy = (r[1] * 2.0 - 1.0) * HalfHeight + ShiftY;
+
+  vector rnd = camera_shader_random_sample();       /* a uniform point of a round opening */
+  float rad = sqrt(rnd[1]);
+  float ax = rad * cos(M_2PI * rnd[0]);
+  float ay = rad * sin(M_2PI * rnd[0]);
+
+  float kappa = Iris * InvDistance;
+  float k = 1.0 + FocusOffset * InvDistance;
+  point F = point(qx * k, qy * k, FocusOffset);
+  vector d = vector(F[0] * InvDistance - kappa * ax, F[1] * InvDistance - kappa * ay, k);
+  float back = (InvDistance * Start > 1.0) ? 1.0 / InvDistance : Start;
+  position = F + d * ((-back - FocusOffset) / d[2]);
+  direction = normalize(d);
+}
